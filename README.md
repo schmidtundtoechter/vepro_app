@@ -189,6 +189,8 @@ Beide Server Scripts sind im Feld „Modul (für Export)“ dem Modul `vepro_app
 
 | Version | Datum | Änderungen |
 |---|---|---|
+| `0.0.79` | 2026-11-26 | DocType `Sales Invoice`: `from_date` und `to_date` nach `custom_abrechnungszeitraum` verschoben; nur bei ausgefülltem Leistungszeitraum Pflichtfelder |
+| `0.0.78` | 2026-11-26 | DocType `Anfrage`: neues HTML-Feld `custom_vorgehensweise` mit einer Anleitung zur Auswahl bzw. Neuanlage von Telefonnummern und Kontakten |
 | `0.0.77` | 2026-11-25 | Anfrage: Produktkategorie, Checkfelder für DLAS und Bereitschaft sowie Lösungsfeld ergänzt; Priorität standardmäßig „Mittel“, weitere Felder ausgeblendet. Telefonnummer: Synchronisierungsausschluss und Schutz von mit Anfragen verknüpften Nummern vor dem Löschen. |
 | `0.0.76` | 2026-11-19 | DocType `Telefonnummer`: Telefonnummern ohne verknüpften Kontakt bleiben bei der Synchronisierung erhalten; nur kontaktgebundene Einträge werden abgeglichen |
 | `0.0.75` | 2026-11-18 | System Settings: `rounding_method` verwendet standardmäßig „Commercial Rounding“; bestehende Einstellung wird bei der Migration angepasst |
