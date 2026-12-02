@@ -47,13 +47,14 @@ develop:   Code im Zwischenstadium befindet sich hier oder im passenden Feature 
 | Feldname | Feldtyp | Position | Beschreibung |
 |---|---|---|---|
 | `custom_produktkategorie` | Link → `Item Group` | nach `issue_split_from` | Produktkategorie |
-| `custom_radiobutton_dlas` | Check | nach `custom_produktkategorie` | Radiobutton DLAS; unabhängiges Checkfeld |
-| `custom_radiobutton_bereitschaft` | Check | nach `custom_radiobutton_dlas` | Radiobutton Bereitschaft; unabhängiges Checkfeld |
+| `custom_radiobutton_dlas` | Check | nach `issue_type` | DLAS; unabhängiges Checkfeld |
+| `custom_radiobutton_bereitschaft` | Check | nach `custom_radiobutton_dlas` | Bereitschaft; unabhängiges Checkfeld |
 | `custom_column_break_tcakl` | Column Break | nach `description` | Spaltenumbruch ohne Beschriftung |
 | `custom_lösung` | Text Editor | nach `custom_column_break_tcakl` | Lösung neben der Beschreibung; fette Beschriftung und globale Suche aktiviert; ergänzt `resolution_details` |
 
 Alle neuen Eingabefelder sind optional. Die Priorität (`priority`) erhält den Standardwert „Mittel“.
-Die nativen Felder `naming_series`, `issue_type`, `issue_split_from`, `email_account`, `company` und `via_customer_portal` sind per Property Setter ausgeblendet.
+Das native Feld `issue_type` ist sichtbar und steht direkt nach der Produktkategorie. Für `customer` ist `fetch_if_empty` aktiviert: Der Kunde wird nur automatisch übernommen, wenn das Feld leer ist. Das native Feld `contact` im Abschnitt „Reference“ ist ausgeblendet; das eigene Feld `custom_kontakt` bleibt sichtbar.
+Die nativen Felder `naming_series`, `issue_split_from`, `email_account`, `company` und `via_customer_portal` sind per Property Setter ausgeblendet.
 Die Anpassungen werden beim Installieren bzw. Migrieren über Fixtures übernommen.
 
 **DocType: Telefonnummer**
@@ -189,6 +190,7 @@ Beide Server Scripts sind im Feld „Modul (für Export)“ dem Modul `vepro_app
 
 | Version | Datum | Änderungen |
 |---|---|---|
+| `0.0.80` | 2026-12-02 | Anfrage: `fetch_if_empty` für `customer` aktiviert; Checkfelder in „DLAS“ und „Bereitschaft“ umbenannt; `issue_type` sichtbar direkt nach Produktkategorie; natives Feld `contact` unter „Reference“ ausgeblendet |
 | `0.0.79` | 2026-11-26 | DocType `Sales Invoice`: `from_date` und `to_date` nach `custom_abrechnungszeitraum` verschoben; nur bei ausgefülltem Leistungszeitraum Pflichtfelder |
 | `0.0.78` | 2026-11-26 | DocType `Anfrage`: neues HTML-Feld `custom_vorgehensweise` mit einer Anleitung zur Auswahl bzw. Neuanlage von Telefonnummern und Kontakten |
 | `0.0.77` | 2026-11-25 | Anfrage: Produktkategorie, Checkfelder für DLAS und Bereitschaft sowie Lösungsfeld ergänzt; Priorität standardmäßig „Mittel“, weitere Felder ausgeblendet. Telefonnummer: Synchronisierungsausschluss und Schutz von mit Anfragen verknüpften Nummern vor dem Löschen. |
