@@ -39,3 +39,6 @@ vepro_app.patches.set_commercial_rounding
 vepro_app.patches.v0_0_75_update_versionshistorie
 vepro_app.patches.v0_0_76_update_versionshistorie
 vepro_app.patches.v0_0_77_update_versionshistorie
+vepro_app.patches.v0_0_78_update_versionshistorie
+vepro_app.patches.v0_0_79_update_versionshistorie
+vepro_app.patches.v0_0_80_update_versionshistorie
