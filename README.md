@@ -188,10 +188,9 @@ Beide Server Scripts sind im Feld „Modul (für Export)“ dem Modul `vepro_app
 
 ### Changelog
 
-- **0.1.0 · 2026-12-04** · V-290 speichert beim Buchen ein ZUGFeRD-PDF an der Ausgangsrechnung (Sales Invoice) und wählt es beim Öffnen des E-Mail-Dialogs vor. Der Ablauf gilt auch für die Automatische Wiederholung (Auto Repeat).
-
 | Version | Datum | Änderungen |
 |---|---|---|
+| `0.1.0` | 2026-12-04 | V-290 speichert beim Buchen ein ZUGFeRD-PDF an der Ausgangsrechnung (Sales Invoice) und wählt es beim Öffnen des E-Mail-Dialogs vor. Der Ablauf gilt auch für die Automatische Wiederholung (Auto Repeat). |
 | `0.0.80` | 2026-12-02 | Anfrage: `fetch_if_empty` für `customer` aktiviert; Checkfelder in „DLAS“ und „Bereitschaft“ umbenannt; `issue_type` sichtbar direkt nach Produktkategorie; natives Feld `contact` unter „Reference“ ausgeblendet |
 | `0.0.79` | 2026-11-26 | DocType `Sales Invoice`: `from_date` und `to_date` nach `custom_abrechnungszeitraum` verschoben; nur bei ausgefülltem Leistungszeitraum Pflichtfelder |
 | `0.0.78` | 2026-11-26 | DocType `Anfrage`: neues HTML-Feld `custom_vorgehensweise` mit einer Anleitung zur Auswahl bzw. Neuanlage von Telefonnummern und Kontakten |
