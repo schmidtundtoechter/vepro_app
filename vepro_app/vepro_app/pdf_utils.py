@@ -1,14 +1,13 @@
 import re
-
-import pdfkit
-from packaging.version import Version
+from typing import Literal
+from urllib.parse import urlparse
 
 import frappe
+import pdfkit
 from frappe.utils.data import scrub_urls
 from frappe.utils.pdf import cleanup, get_wkhtmltopdf_version, prepare_options
 from frappe.utils.print_format import print_language, validate_print_permission
-from typing import Literal
-from urllib.parse import urlparse
+from packaging.version import Version
 
 
 @frappe.whitelist(allow_guest=True)
@@ -87,6 +86,16 @@ def download_pdf(
 		pdf_file = pdfkit.from_string(html, options=options, verbose=True)
 	finally:
 		cleanup(options)
+
+	if doctype == "Sales Invoice" and "eu_einvoice" in frappe.get_installed_apps():
+		from vepro_app.vepro_app.sales_invoice_einvoice import generate_zugferd, supports_zugferd
+
+		if supports_zugferd(doc):
+			try:
+				pdf_file = generate_zugferd(doc, pdf_file)
+			except Exception:
+				# Match the EU E-Invoice download fallback for an invalid invoice.
+				frappe.logger("vepro_app").exception("Could not embed invoice XML in downloaded PDF")
 
 	frappe.local.response.filename = "{name}.pdf".format(
 		name=name.replace(" ", "-").replace("/", "-")

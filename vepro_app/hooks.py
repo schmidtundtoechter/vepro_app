@@ -63,6 +63,7 @@ fixtures = [
 				"custom_name_endkunde",
 				"custom_stichtag",
 				"custom_startstatus_für_templatevorgang",
+				"custom_vepro_zugferd_file",
 			]],
 		],
 	},
@@ -225,6 +226,9 @@ doctype_js = {
 }
 
 doc_events = {
+	"Sales Invoice": {
+		"on_submit": "vepro_app.vepro_app.sales_invoice_einvoice.attach_on_submit",
+	},
 	"Purchase Order": {
 		"validate": "vepro_app.vepro_app.purchase_order.sync_endkunde",
 	},
