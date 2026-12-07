@@ -43,3 +43,4 @@ vepro_app.patches.v0_0_78_update_versionshistorie
 vepro_app.patches.v0_0_79_update_versionshistorie
 vepro_app.patches.v0_0_80_update_versionshistorie
 vepro_app.patches.v0_1_0_update_versionshistorie
+vepro_app.patches.v0_1_1_update_versionshistorie
