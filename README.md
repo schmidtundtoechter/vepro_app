@@ -190,6 +190,7 @@ Beide Server Scripts sind im Feld „Modul (für Export)“ dem Modul `vepro_app
 
 | Version | Datum | Änderungen |
 |---|---|---|
+| `0.1.1` | 2026-12-07 | V-290 speichert die aus dem Druck-CSS ermittelten Optionen pro Worker zwischen. Dadurch werden weitere Buchungen mit identischem Drucklayout schneller. |
 | `0.1.0` | 2026-12-04 | V-290 speichert beim Buchen ein ZUGFeRD-PDF an der Ausgangsrechnung (Sales Invoice) und wählt es beim Öffnen des E-Mail-Dialogs vor. Der Ablauf gilt auch für die Automatische Wiederholung (Auto Repeat). |
 | `0.0.80` | 2026-12-02 | Anfrage: `fetch_if_empty` für `customer` aktiviert; Checkfelder in „DLAS“ und „Bereitschaft“ umbenannt; `issue_type` sichtbar direkt nach Produktkategorie; natives Feld `contact` unter „Reference“ ausgeblendet |
 | `0.0.79` | 2026-11-26 | DocType `Sales Invoice`: `from_date` und `to_date` nach `custom_abrechnungszeitraum` verschoben; nur bei ausgefülltem Leistungszeitraum Pflichtfelder |
@@ -273,6 +274,7 @@ Beide Server Scripts sind im Feld „Modul (für Export)“ dem Modul `vepro_app
 
 - Auf der Site muss die EU E-Invoice App (`eu_einvoice`) mit einem für ZUGFeRD eingerichteten Rechnungsprofil verfügbar sein. VEPRO verwendet das Standard-Druckformat der Ausgangsrechnung (Sales Invoice). Für PDF/A-3 benötigt die EU E-Invoice App eine funktionsfähige Ghostscript-Einrichtung.
 - Beim Buchen speichert VEPRO das PDF mit eingebetteter, zur Rechnung passender XML als privaten Dateianhang. Schlägt die Erzeugung oder Ablage fehl, bricht ERPNext die Buchung mit einem Hinweis ab. Dies gilt auch für die Automatische Wiederholung (Auto Repeat), sobald sie den Beleg bucht. Entwürfe erhalten den Anhang bei der späteren Buchung.
+- Beim ersten PDF für ein Drucklayout wertet jeder Worker das Druck-CSS aus. Bei weiteren Buchungen mit identischem CSS verwendet er die ermittelten Druckoptionen erneut. PDF und Rechnungs-XML werden weiterhin für jede Rechnung erzeugt.
 - Ohne ZUGFeRD-fähiges Profil bleibt der bisherige Buchungsablauf bestehen. Das Profil `XRECHNUNG` liefert eine separate XML. Bereits gebuchte Rechnungen werden nicht verändert. Liegt dort ein passendes PDF vor, kann es der E-Mail-Dialog anhand der eingebetteten XML erkennen.
 - **Dokumentendruck anhängen** (Attach Document Print, `attach_document_print`) ist bei einem neuen E-Mail-Entwurf aus. Bei einer gebuchten Rechnung ist ein verfügbares ZUGFeRD-PDF vorausgewählt. Mitarbeitende können die Auswahl ändern. **Verwerfen** (Discard) setzt die Wahl für das nächste Öffnen zurück. Fehlt das PDF, erscheint ein Hinweis.
 - Für bestehende Installationen `bench --site <site> migrate` ausführen und die Webprozesse nach dem Update neu laden. Bei der Abnahme mit einer gültigen Testrechnung den PDF-Anhang und den E-Mail-Dialog prüfen.

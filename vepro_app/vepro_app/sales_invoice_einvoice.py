@@ -7,6 +7,8 @@ from lxml import etree
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
+from vepro_app.vepro_app.print_options_cache import cache_print_options
+
 INVOICE_TYPE = "Sales Invoice"
 FILE_FIELD = "custom_vepro_zugferd_file"
 PDF_DOWNLOAD = "frappe.utils.print_format.download_pdf"
@@ -62,7 +64,7 @@ def render_invoice_pdf(doc):
 	read_only = frappe.flags.read_only
 	frappe.flags.read_only = True
 	try:
-		with print_language(doc.get("language")):
+		with cache_print_options(), print_language(doc.get("language")):
 			return frappe.get_print(
 				INVOICE_TYPE,
 				doc.name,
